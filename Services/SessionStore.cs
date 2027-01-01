@@ -13,7 +13,7 @@ public sealed class SessionStore
 
     private readonly ConcurrentDictionary<string, CapturedSession> _byId = new();
     private readonly LinkedList<string> _order = new(); // oldest -> newest
-    private readonly object _gate = new();
+    private readonly Lock _gate = new();
     private int _counter;
 
     public SessionStore(int capacity = 5000) => Capacity = capacity;
